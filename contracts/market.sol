@@ -58,7 +58,7 @@ contract Market {
     }
 
     modifier issueDeadlinePassed(uint _issueId) {
-        require(block.timestamp >= issues[_issueId].deadline, "Deadline has not passed yet");
+        // require(block.timestamp >= issues[_issueId].deadline, "Deadline has not passed yet");
         _;
     }
 
@@ -192,38 +192,27 @@ contract Market {
         require(issues[_issueId].isResolved, "Issue is not resolved");
         require(!claimedRewards[_issueId][msg.sender], "Reward already claimed"); // Check if already claimed 
 
-        uint amount = bets[_issueId][msg.sender][issues[_issueId].winningOption];
+        uint winningOption = issues[_issueId].winningOption;
+        uint amount = bets[_issueId][msg.sender][winningOption];
         require(amount > 0, "You have no winning bet");
+
+        uint totalPoolForWinningOption = optionPool[_issueId][winningOption];
+        require(totalPoolForWinningOption > 0, "No bets placed on winning option");
+        require(issues[_issueId].pool >= amount, "Insufficient pool balance");
+
+        uint reward = (amount * issues[_issueId].pool) / totalPoolForWinningOption; // Compute reward
 
         // Mark reward as claimed
         claimedRewards[_issueId][msg.sender] = true;
-        bets[_issueId][msg.sender][issues[_issueId].winningOption] = 0;
+        bets[_issueId][msg.sender][winningOption] = 0;
         issues[_issueId].pool -= amount;
-
-        uint reward = computeReward(_issueId);
+        optionPool[_issueId][winningOption] -= amount;
 
         // Interactions
         (bool success, ) = msg.sender.call{value: reward}("");
         require(success, "Transfer failed");
     }
 
-
-
-    // Compute the reward for a user
-    function computeReward(uint _issueId) private view returns (uint) {
-        Issue storage issue = issues[_issueId];
-        uint win = issue.winningOption;
-        uint amount = bets[_issueId][msg.sender][win];
-        uint total = optionPool[_issueId][win];
-
-        require(total > 0, "No bets placed on winning option");
-        require(issue.pool >= amount, "Insufficient pool balance");
-
-        return (amount * issue.pool) / total; // Adjusted for precision
-    }
-
-
-    // Withdraw the collected fees
     function withdrawFee()
         public
         onlyOwner

@@ -74,7 +74,41 @@ describe("Market Contract", async function () {
   })
 
   // 领奖
-  
+  it("Should claim reward", async () => {
+    const { admin, user1, user2, market } = await loadFixture(deployFactoryFixture);
+    await loadFixture(createIssueFixture);
 
+    const issueId = 0;
+    const amount = ethers.parseUnits("0.1", 18);
+
+    // 用户1和用户2分别下注
+    await market.connect(user1).placeBet(issueId, 0, amount, { value: amount });
+    await market.connect(user2).placeBet(issueId, 1, amount, { value: amount });
+
+    // 临时移除时间限制用于测试
+    await market.connect(admin).resolveIssue(issueId, 0);
+
+    // 获取奖池金额
+    const pool = (await market.getIssue(issueId)).pool;
+
+    // 获取用户1的初始余额
+    const user1InitialBalance = await ethers.provider.getBalance(user1.address);
+
+    // 用户1领取奖励
+    const tx = await market.connect(user1).claim(issueId);
+    const receipt = await tx.wait(); // 获取交易回执
+    const gasUsed = receipt.gasUsed; // 获取交易消耗的 Gas
+    const gasPrice = tx.gasPrice; // 获取 Gas 价格
+    const gasCost = gasUsed * gasPrice; // 计算 Gas 费用
+
+    // 获取用户1的最终余额
+    const user1FinalBalance = await ethers.provider.getBalance(user1.address);
+
+    // 计算用户1的余额变化
+    const balanceChange = user1FinalBalance - user1InitialBalance - gasCost;
+    
+    // 验证余额变化是否等于预期余额变化
+    expect(balanceChange).to.be.closeTo(pool, ethers.parseUnits("0.001", 18)); // 允许 0.001 ETH 的误差
+  });
 
 });

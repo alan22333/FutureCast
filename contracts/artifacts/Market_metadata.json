@@ -203,6 +203,75 @@
 				"type": "function"
 			},
 			{
+				"inputs": [],
+				"name": "getAllIssues",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "description",
+								"type": "string"
+							},
+							{
+								"internalType": "string[]",
+								"name": "options",
+								"type": "string[]"
+							},
+							{
+								"internalType": "uint256",
+								"name": "deadline",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "pool",
+								"type": "uint256"
+							},
+							{
+								"internalType": "bool",
+								"name": "isResolved",
+								"type": "bool"
+							},
+							{
+								"internalType": "uint256",
+								"name": "winningOption",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct Market.Issue[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_issueId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_option",
+						"type": "uint256"
+					}
+				],
+				"name": "getBet",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [
 					{
 						"internalType": "uint256",
@@ -248,6 +317,49 @@
 						"internalType": "struct Market.Issue",
 						"name": "",
 						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_creator",
+						"type": "address"
+					}
+				],
+				"name": "getIssuesByCreator",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_issueId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_option",
+						"type": "uint256"
+					}
+				],
+				"name": "getOptionPool",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
 					}
 				],
 				"stateMutability": "view",
@@ -399,11 +511,11 @@
 	},
 	"sources": {
 		"market.sol": {
-			"keccak256": "0x2040fdd7550fe6a297c7ee612891088e2a59f679de6aab9d8ab3be4b3c2697e8",
+			"keccak256": "0xaee7bc404605441c330f0a1114bd96ab7f88ea0bcda2c9351d3c4c247e60c620",
 			"license": "UNLICENSED",
 			"urls": [
-				"bzz-raw://c5cba6915504b50ff2609f5c2ccd20e78e9ee4f80b0ce22e65bf17a1f698c7c9",
-				"dweb:/ipfs/QmPq5rvqU4vmjEhyxfG28TkxKibNaVTNZYNNKMnwNAytvZ"
+				"bzz-raw://b13b063c0a9089b9054af7766c1fe806b22d1d66267792c29b17f3e23eecfaa9",
+				"dweb:/ipfs/QmSmAbPfpeMVmqvwTMgfyNPZJ7bCVensxRNgNd6yARbVjq"
 			]
 		}
 	},
