@@ -78,8 +78,47 @@ contract Market {
         return issues[_issueId];
     }
 
+    // Get bet
+    function getBet(uint _issueId, uint _option)
+        public
+        view
+        issueExists(_issueId)
+        returns (uint)
+    {
+        return bets[_issueId][msg.sender][_option];
+    }
+
+    // Get option pool
+    function getOptionPool(uint _issueId, uint _option)
+        public
+        view
+        issueExists(_issueId)
+        returns (uint)
+    {
+        return optionPool[_issueId][_option];
+    }
+
+    // Get all issues by creator
+    function getIssuesByCreator(address _creator)
+        public
+        view
+        returns (uint[] memory)
+    {
+        return creatorIssues[_creator];
+    }
+
+    // Get all issues
+    function getAllIssues()
+        public
+        view
+        returns (Issue[] memory)
+    {
+        return issues;
+    }
+
     // Create a new issue
-    function createIssue(string memory _description, string[] memory _options, uint _deadline)
+    function createIssue(string memory _description, 
+    string[] memory _options, uint _deadline)
         public
         payable
     {
@@ -104,7 +143,6 @@ contract Market {
         // if (msg.value > fee) { // Return excess fees
         //     payable(msg.sender).transfer(msg.value - fee);
         // }
-
         emit IssueCreated(issueId, _description, msg.sender, _deadline);
     }
 
@@ -169,14 +207,21 @@ contract Market {
         require(success, "Transfer failed");
     }
 
+
+
     // Compute the reward for a user
     function computeReward(uint _issueId) private view returns (uint) {
         Issue storage issue = issues[_issueId];
         uint win = issue.winningOption;
         uint amount = bets[_issueId][msg.sender][win];
         uint total = optionPool[_issueId][win];
+
+        require(total > 0, "No bets placed on winning option");
+        require(issue.pool >= amount, "Insufficient pool balance");
+
         return (amount * issue.pool) / total; // Adjusted for precision
     }
+
 
     // Withdraw the collected fees
     function withdrawFee()

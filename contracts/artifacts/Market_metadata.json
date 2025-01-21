@@ -158,6 +158,11 @@
 						"internalType": "address",
 						"name": "",
 						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
 					}
 				],
 				"name": "creatorIssues",
@@ -342,11 +347,28 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "withdrawFee",
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
 			}
 		],
 		"devdoc": {
@@ -377,11 +399,11 @@
 	},
 	"sources": {
 		"market.sol": {
-			"keccak256": "0x80806e0460795044911bf286ee2d6953a288d63aa39c4d782e4ddaa0ac69abe6",
+			"keccak256": "0x2040fdd7550fe6a297c7ee612891088e2a59f679de6aab9d8ab3be4b3c2697e8",
 			"license": "UNLICENSED",
 			"urls": [
-				"bzz-raw://9a2e14c8d2a5b1f33242b040f1f6b0e059897ffaf7453cac1a23151464265e4f",
-				"dweb:/ipfs/QmTvvQTcmEqeg4DE8tsrLMYanm41Jxfmk2SPiJnUyk4VQg"
+				"bzz-raw://c5cba6915504b50ff2609f5c2ccd20e78e9ee4f80b0ce22e65bf17a1f698c7c9",
+				"dweb:/ipfs/QmPq5rvqU4vmjEhyxfG28TkxKibNaVTNZYNNKMnwNAytvZ"
 			]
 		}
 	},
