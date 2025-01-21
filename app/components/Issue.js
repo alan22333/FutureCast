@@ -1,6 +1,6 @@
 import { ethers } from "ethers"
 
-function Token({ toggleTrade, token }) {
+function Issue({ toggleTrade, token }) {
   return (
     <button onClick={() => toggleTrade(token)} className="token">
       <div className="token__details">
@@ -13,4 +13,4 @@ function Token({ toggleTrade, token }) {
   );
 }
 
-export default Token;
+export default Issue;

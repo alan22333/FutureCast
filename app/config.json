@@ -1,6 +1,11 @@
 {
+    "11155111": {
+        "market": {
+            "address": "0x27b72A250C9d47D5E7A378997263922aB7261766"
+        }
+    },
     "31337": {
-        "factory": {
+        "market": {
             "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
         }
     }

@@ -1,14 +1,78 @@
-import { useEffect, useState } from "react"
-import { ethers } from "ethers"
+import { useState } from "react";
+import { ethers } from "ethers";
 
-function Trade({ toggleTrade, token, provider, factory }) {
+
+function Bet({ toggleBet, issue , market, provider }) {
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [betAmount, setBetAmount] = useState("");
+
+  const handleOptionClick = (index) => {
+    setSelectedOption(index);
+  };
+
+  // function placeBet(uint _issueId, uint _optionId, uint _amount)
+  const handleBet = async () => {
+    const amount = ethers.parseUnits(betAmount,18)
+    const signer = await provider.getSigner()
+    const transaction =  await market.connect(signer).placeBet(issue.id, selectedOption, amount ,{ value: amount });
+    transaction.wait()
+    toggleBet()
+  };
 
   return (
-    <div className="trade">
-      <h2>trade</h2>
+    <div className="bg-gray-900 border-4 border-pink-500 p-6 max-w-lg mx-auto shadow-[8px_8px_0_#ff00ff]">
+      <h1 className="text-pink-400 text-3xl font-pixel mb-4">Bet on</h1>
+      <h2 className="text-white text-2xl font-pixel mb-4">{issue.description}</h2>
 
-    </div >
+      <div className="space-y-3">
+        {issue.options.map((option, index) => (
+          <p
+            key={index}
+            onClick={() => handleOptionClick(index)}
+            className={`p-3 border-4 border-pink-400 bg-gray-800 text-white shadow-[4px_4px_0_#ff00ff] cursor-pointer font-pixel ${
+              selectedOption === index ? "bg-pink-500 border-black" : "hover:bg-pink-700"
+            }`}
+          >
+            {option}
+          </p>
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center border-4 border-pink-400 bg-gray-800 shadow-[4px_4px_0_#ff00ff]">
+        <input
+          type="number"
+          placeholder="Enter your bet"
+          value={betAmount}
+          onChange={(e) => setBetAmount(e.target.value)}
+          className="w-full p-3 bg-transparent text-white font-pixel placeholder-pink-300 focus:outline-none"
+        />
+        <span className="text-pink-300 text-xl font-pixel px-3">ETH</span>
+      </div>
+
+      <div className="mt-6 flex flex-col space-y-4">
+        <button
+          className={`w-full p-3 border-4 border-black text-black bg-green-500 shadow-[4px_4px_0_#00ff00] font-pixel ${
+            selectedOption === null || !betAmount ? "opacity-50 cursor-not-allowed" : "hover:bg-green-600"
+          }`}
+          onClick={handleBet}
+          disabled={selectedOption === null || !betAmount}
+        >
+          Bet
+        </button>
+
+        <button className="w-full p-3 border-4 border-black text-black bg-yellow-500 shadow-[4px_4px_0_#ffff00] hover:bg-yellow-600 font-pixel">
+          Claim
+        </button>
+
+        <button
+          onClick={toggleBet}
+          className="w-full p-3 border-4 border-black text-black bg-red-500 shadow-[4px_4px_0_#ff0000] hover:bg-red-600 font-pixel"
+        >
+          Close
+        </button>
+      </div>
+    </div>
   );
 }
 
-export default Trade;
+export default Bet;
