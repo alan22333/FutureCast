@@ -10,7 +10,6 @@ function Bet({ toggleBet, issue , market, provider }) {
     setSelectedOption(index);
   };
 
-  // function placeBet(uint _issueId, uint _optionId, uint _amount)
   const handleBet = async () => {
     const amount = ethers.parseUnits(betAmount,18)
     const signer = await provider.getSigner()
@@ -18,6 +17,13 @@ function Bet({ toggleBet, issue , market, provider }) {
     transaction.wait()
     toggleBet()
   };
+
+  const handleClaim = async () =>{
+    const signer = await provider.getSigner()
+    const transaction = await market.connect(signer).claim(issue.id)
+    transaction.wait()
+    toggleBet()
+  }
 
   return (
     <div className="bg-gray-900 border-4 border-pink-500 p-6 max-w-lg mx-auto shadow-[8px_8px_0_#ff00ff]">
@@ -60,7 +66,9 @@ function Bet({ toggleBet, issue , market, provider }) {
           Bet
         </button>
 
-        <button className="w-full p-3 border-4 border-black text-black bg-yellow-500 shadow-[4px_4px_0_#ffff00] hover:bg-yellow-600 font-pixel">
+        <button 
+          onClick={handleClaim}
+          className="w-full p-3 border-4 border-black text-black bg-yellow-500 shadow-[4px_4px_0_#ffff00] hover:bg-yellow-600 font-pixel">
           Claim
         </button>
 
