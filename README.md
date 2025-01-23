@@ -3,7 +3,7 @@
 ## Project Overview
 
 This project is a blockchain-based decentralized prediction market application (DApp) built using Next.js, React.js, TailwindCSS, Hardhat, and Solidity. Users can connect their wallets to create prediction markets, place bets, and claim rewards. Admins can announce results after the deadline, and the platform can collect service fees from the prize pool.
-![](https://pic1.imgdb.cn/item/6791be5ed0e0a243d4f7001a.png)
+
 ## Tech Stack
 
 - **Frontend Framework**: Next.js, React.js

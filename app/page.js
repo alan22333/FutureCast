@@ -140,7 +140,7 @@ export default function Home() {
                       >
                         Bet
                       </button>
-                      {isAdmin && 
+                      {isAdmin && !issue.isResolved &&
                       <button
                         onClick={() => toggleResolve(issue)}
                         className="px-4 py-2 bg-blue-400 hover:bg-blue-500 transition"

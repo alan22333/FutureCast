@@ -11,6 +11,10 @@ function Bet({ toggleBet, issue , market, provider }) {
   };
 
   const handleBet = async () => {
+    if(issue.isResolved) {
+      alert("Issue is already resolved")
+      return
+    }
     const amount = ethers.parseUnits(betAmount,18)
     const signer = await provider.getSigner()
     const transaction =  await market.connect(signer).placeBet(issue.id, selectedOption, amount ,{ value: amount });
@@ -19,7 +23,22 @@ function Bet({ toggleBet, issue , market, provider }) {
   };
 
   const handleClaim = async () =>{
+    //check if issue is resolved
+    if(!issue.isResolved) {
+      alert("Issue is not resolved yet")
+      return
+    }
     const signer = await provider.getSigner()
+    //check winningbet
+    const issueId = issue.id
+    const address = await signer.getAddress()
+    const winningOption = issue.winningOption
+    const amount = await market.connect(signer).getBet(issueId,winningOption)
+    if(amount == 0) {
+      alert("You have no winning bet")
+      return
+    }
+    //claim reward
     const transaction = await market.connect(signer).claim(issue.id)
     transaction.wait()
     toggleBet()
