@@ -50,12 +50,15 @@ export default function Home() {
       setMarket(market);
 
       const signer = await provider.getSigner();
-      const owner = await market.owner();
-      const isAdmin = signer.address == owner
-      setIsAdmin(isAdmin);
-
-      console.log("isAdmin:", isAdmin);
- 
+      if(market){
+        const owner = await market.owner();
+        const isAdmin = signer.address == owner
+        setIsAdmin(isAdmin);
+      }else{
+        console.error("Contract not deployed on this network");
+        setIsAdmin(false);
+      }
+      
       const fee = await market.fee();
       setFee(Number(ethers.formatEther(fee)));
 

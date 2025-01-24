@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { ethers } from "ethers";
+import ErrorNotification from "./ErrorNotification";
 
 
 function Bet({ toggleBet, issue , market, provider }) {
   const [selectedOption, setSelectedOption] = useState(null);
   const [betAmount, setBetAmount] = useState("");
+  const [error, setError] = useState(null);
 
   const handleOptionClick = (index) => {
     setSelectedOption(index);
@@ -12,7 +14,7 @@ function Bet({ toggleBet, issue , market, provider }) {
 
   const handleBet = async () => {
     if(issue.isResolved) {
-      alert("Issue is already resolved")
+      setError("Issue is already resolved")
       return
     }
     const amount = ethers.parseUnits(betAmount,18)
@@ -25,7 +27,7 @@ function Bet({ toggleBet, issue , market, provider }) {
   const handleClaim = async () =>{
     //check if issue is resolved
     if(!issue.isResolved) {
-      alert("Issue is not resolved yet")
+      setError("Issue is not resolved yet")
       return
     }
     const signer = await provider.getSigner()
@@ -35,7 +37,7 @@ function Bet({ toggleBet, issue , market, provider }) {
     const winningOption = issue.winningOption
     const amount = await market.connect(signer).getBet(issueId,winningOption)
     if(amount == 0) {
-      alert("You have no winning bet")
+      setError("You have no winning bet")
       return
     }
     //claim reward
@@ -46,6 +48,7 @@ function Bet({ toggleBet, issue , market, provider }) {
 
   return (
     <div className="bg-gray-900 border-4 border-pink-500 p-6 max-w-lg mx-auto shadow-[8px_8px_0_#ff00ff]">
+      {error && <ErrorNotification message={error} onClose={() => setError(null)} />}
       <h1 className="text-pink-400 text-3xl font-pixel mb-4">Bet on</h1>
       <h2 className="text-white text-2xl font-pixel mb-4">{issue.description}</h2>
 

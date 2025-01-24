@@ -1,11 +1,13 @@
 import { ethers } from "ethers";
 import { useState } from "react";
+import ErrorNotification from "./ErrorNotification";
 
 function Create({ toggleCreate, fee, provider, market }) {
   const [options, setOptions] = useState([]);
   const [description, setDescription] = useState("");
   const [deadline, setDeadline] = useState("");
   const [newOption, setNewOption] = useState("");
+  const [error, setError] = useState(null);
 
   const addOption = () => {
     if (newOption.trim() !== "") {
@@ -16,7 +18,7 @@ function Create({ toggleCreate, fee, provider, market }) {
 
   const submitHandler = async () => {
     if (description.trim() === "" || options.length <= 1 || deadline === "") {
-      alert("Please fill in all fields");
+      setError("Please fill in all fields");
       return;
     }
 
@@ -31,8 +33,8 @@ function Create({ toggleCreate, fee, provider, market }) {
 
   return (
     <div className="p-6 max-w-lg mx-auto bg-gray-900 border-4 border-pink-500 shadow-[8px_8px_0_#ff00ff] font-pixel text-pink-400">
+      {error && <ErrorNotification message={error} onClose={() => setError(null)} />}
       <h1 className="text-3xl mb-4 tracking-widest border-b-4 border-pink-500 pb-2">Create Issue</h1>
-
       <div className="mb-4 text-lg">
         <p>FEE for creating: <span className="text-green-400">{fee} ETH</span></p>
       </div>

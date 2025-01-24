@@ -58,7 +58,7 @@ contract Market {
     }
 
     modifier issueDeadlinePassed(uint _issueId) {
-        // require(block.timestamp >= issues[_issueId].deadline, "Deadline has not passed yet");
+        require(block.timestamp >= issues[_issueId].deadline, "Deadline has not passed yet");
         _;
     }
 

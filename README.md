@@ -102,4 +102,10 @@ npx hardhat test
 
 10. **Data Analytics and Visualization**: Provide data analysis tools and visualizations to help users understand market trends and prediction outcomes.
 
+*** remain to be resolved
+
+* user deny
+* very serious credit issues on the part of the project sponsor
+
+
 *(README created by ai)*
