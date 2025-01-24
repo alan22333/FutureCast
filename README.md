@@ -43,7 +43,7 @@ This project is a blockchain-based decentralized prediction market application (
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/predict-market-dapp.git
+git clone https://gitee.com/alan223/prediction-market
 cd predict-market-dapp
 ```
 
