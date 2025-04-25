@@ -511,11 +511,11 @@
 	},
 	"sources": {
 		"market.sol": {
-			"keccak256": "0xaee7bc404605441c330f0a1114bd96ab7f88ea0bcda2c9351d3c4c247e60c620",
+			"keccak256": "0x5dad5b604858c3af0beb06dfcf69e5674e35ccafd9053753c8a09a223f23d52e",
 			"license": "UNLICENSED",
 			"urls": [
-				"bzz-raw://b13b063c0a9089b9054af7766c1fe806b22d1d66267792c29b17f3e23eecfaa9",
-				"dweb:/ipfs/QmSmAbPfpeMVmqvwTMgfyNPZJ7bCVensxRNgNd6yARbVjq"
+				"bzz-raw://fb7ac25a17139bebbcc168637347827cb9cc006938958fdec7a6094734d16999",
+				"dweb:/ipfs/QmdWbGeAeHa2pqSVCr4g4b3MZqkUeJBAbESJiqZrEKE4Jc"
 			]
 		}
 	},

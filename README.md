@@ -90,9 +90,19 @@ npx hardhat test
 1. **Connect Wallet:** Open the DApp and click "Connect Wallet" to link your Ethereum wallet.
 2. **Create Prediction Market:** Click "Create Issue," enter event details, pay the fee, and publish.
 3. **Place Bets:** Choose an option under an active prediction market and place a bet.
-4. **Announce Results:** Admins declare results once the deadline is reached.
+4. **Resolve Results:** Admins declare results once the deadline is reached.
 5. **Claim Rewards:** Winning users can withdraw their earnings.
 6. **Service Fee Collection:** The platform takes a commission from the prize pool.
+
+---
+
+## 📸 UI Previews
+
+![create](https://pic1.imgdb.cn/item/680b774e58cb8da5c8cc9d53.png)
+![homepage](https://pic1.imgdb.cn/item/680b778158cb8da5c8cc9f68.png)
+![bet](https://pic1.imgdb.cn/item/680b77af58cb8da5c8cca114.png)
+![reslove](https://pic1.imgdb.cn/item/680b77d258cb8da5c8cca21d.png)
+![claim](https://pic1.imgdb.cn/item/680b780558cb8da5c8cca3b9.png)
 
 ---
 
@@ -114,5 +124,3 @@ npx hardhat test
 ## ❗ Known Issues
 
 - 🚨 **Credit Issues:** Currently, project sponsor credibility concerns need to be addressed.
-
-> *(README generated with AI assistance)*
